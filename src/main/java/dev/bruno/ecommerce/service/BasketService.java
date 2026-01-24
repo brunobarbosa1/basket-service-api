@@ -6,6 +6,7 @@ import dev.bruno.ecommerce.controller.dto.request.PaymentRequest;
 import dev.bruno.ecommerce.entities.Basket;
 import dev.bruno.ecommerce.entities.Product;
 import dev.bruno.ecommerce.entities.StatusBasket;
+import dev.bruno.ecommerce.exceptions.BasketNotFoundException;
 import dev.bruno.ecommerce.repository.BasketRepository;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
@@ -29,13 +30,13 @@ public class BasketService {
 
     public Basket getBasketById(String id) {
         return basketRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Basket not found"));
+                .orElseThrow(() -> new BasketNotFoundException("Basket not found"));
     }
 
     public Basket create(BasketRequest request) {
         basketRepository.findByClientAndStatus(request.clientId(), StatusBasket.OPEN)
                 .ifPresent(basket -> {
-                    throw new IllegalStateException("Basket already exists");
+                    throw new IllegalStateException("Cliente possui outra Basket aberta");
                 });
 
         List<Product> productList = new ArrayList<>();
@@ -62,7 +63,7 @@ public class BasketService {
 
     public Basket update(String id, BasketRequest request) {
         Basket basketUpdate = basketRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Basket not found"));
+                .orElseThrow(() -> new BasketNotFoundException("Basket not found"));
 
         List<Product> productUpdate = new ArrayList<>();
         request.products().forEach(product -> {
@@ -83,7 +84,7 @@ public class BasketService {
 
     public Basket paymentBasket(String id, PaymentRequest paymentRequest) {
         Basket basket = basketRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Basket not found"));
+                .orElseThrow(() -> new BasketNotFoundException("Basket not found"));
 
         basket.setPaymentMethod(paymentRequest.pay());
         basket.setStatus(StatusBasket.SOLD);
@@ -93,7 +94,7 @@ public class BasketService {
 
     public void deleteBasket(String id) {
         basketRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Basket not found"));
+                .orElseThrow(() -> new BasketNotFoundException("Basket not found"));
 
         basketRepository.deleteById(id);
     }
