@@ -1,7 +1,7 @@
 package dev.bruno.ecommerce.service;
 
 import dev.bruno.ecommerce.client.PlatzStoreClient;
-import dev.bruno.ecommerce.client.response.PlatzStoreClientResponse;
+import dev.bruno.ecommerce.controller.dto.response.PlatzStoreClientResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;

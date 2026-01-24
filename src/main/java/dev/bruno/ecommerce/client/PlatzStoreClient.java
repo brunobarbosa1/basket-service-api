@@ -1,6 +1,6 @@
 package dev.bruno.ecommerce.client;
 
-import dev.bruno.ecommerce.client.response.PlatzStoreClientResponse;
+import dev.bruno.ecommerce.controller.dto.response.PlatzStoreClientResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

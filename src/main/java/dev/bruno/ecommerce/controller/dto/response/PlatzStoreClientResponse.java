@@ -1,4 +1,4 @@
-package dev.bruno.ecommerce.client.response;
+package dev.bruno.ecommerce.controller.dto.response;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
